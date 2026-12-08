@@ -94,6 +94,8 @@ h1 {
   font-size: 1.0625rem;
 }
 
+.profile-body > p + p { margin-top: .8rem; }
+
 .profile-links {
   display: flex;
   flex-wrap: wrap;

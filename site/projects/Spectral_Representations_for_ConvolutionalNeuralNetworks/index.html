@@ -3,15 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="0; url=../../#research">
-  <title>Selected research — Vijay S. Kalmath</title>
+  <title>Spectral Representations for Convolutional Neural Networks — Vijay S. Kalmath</title>
+  <meta name="description" content="Reproducing spectral pooling, dropout, and filter parameterization for convolutional networks.">
+  <link rel="canonical" href="https://vijaykalmath.github.io/projects/Spectral_Representations_for_ConvolutionalNeuralNetworks/">
   <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
-  <main class="page simple-page">
-    <h1>Selected research</h1>
-    <p><a href="../../#research">View selected research</a> · <a href="../../">Home</a></p>
+  <main class="page simple-page project-page">
+    <nav class="project-nav" aria-label="Site navigation">
+      <a href="../../index.html">Home</a>
+      <a href="../../columbia-projects/index.html">Columbia Projects</a>
+    </nav>
+    <h1>Spectral Representations for Convolutional Neural Networks</h1>
+    <p class="project-code"><a href="https://github.com/VijayKalmath/Spectral-Representations-for-Convolutional-Neural-Networks">Project code on GitHub</a></p>
+    <article class="project-body">
+      <p>The project is based on the the 2015 Paper by Oren Rippel et.al. <a href="https://arxiv.org/pdf/1506.03767.pdf">Arxiv Link</a></p>
+      <p>The proposals in the paper are aimed at improving the performance of Convolutional Neural Networks by exploiting the spectral domain of images (Fast Fourier Transforms are used to quickly convert images from spatial to spectral domain).</p>
+      <p>Essentially the proposals can be summarized into two main hypothesis :</p>
+      <ol type="1">
+      <li><code>Spectral Pooling</code> where the pooling operation happens in the spectral domain of the input images.</li>
+      <li><code>Spectral Dropout</code> where frequencies are stochastically choosen to be dropped to mimic the regularization effect of standard dropout.</li>
+      <li><code>Spectral Parameterization</code> where the image filters are initialized in the spectral domain.</li>
+      </ol>
+      <p>We were able to successful implement all the Novel Ideas presented in the paper and replicate the results seen by the Authors.</p>
+      <hr />
+      <h2 id="spectral-pooling">Spectral Pooling</h2>
+      <p>Spectral Pooling is a <code>dimension reduction technique</code> the authors introduced wherein the spectral representation of the image is truncated using a low pass filter and the image is later rebuilt with inverse transformations.</p>
+      <p>This technique is supported by the fact that higher frequencies in the spectral representations of the images tend to encode noise and edges. Removing these frequencies leads to both dimension reduction while minimizing the loss of information.</p>
+      <p>The implementation involves :</p>
+      <ol type="1">
+      <li>DFT of the image and shifting of the zero-frequency component.</li>
+      <li>Implement a low pass filter and process the DFT image with the filter.</li>
+      <li>DFT images after low pass need to adhere to standards which involves treating corner cases when the shapes are odds.</li>
+      <li>Take Inverse DFT to get the spatial representation of the new image.</li>
+      </ol>
+      <figure class="project-figure">
+        <div>
+          <a href="../../assets/img/spectral_representations/grayscale_pooling.png"><img src="../../assets/img/spectral_representations/grayscale_pooling.png" alt="Grayscale spectral Pooling" loading="lazy"></a>
+        </div>
+        <figcaption>Spectral Pooling for grayscale Images</figcaption>
+      </figure>
+
+      <figure class="project-figure">
+        <div>
+          <a href="../../assets/img/spectral_representations/rgb_pooling.png"><img src="../../assets/img/spectral_representations/rgb_pooling.png" alt="Rgb spectral Pooling" loading="lazy"></a>
+        </div>
+        <figcaption>Spectral Pooling for RGB Images</figcaption>
+      </figure>
+
+      <p>The first row is the images after max pooling with the dimension reduction ratio described below. The second row is the image after spectral pooling with the same dimension reduction ratio applied to the spectral representation. The third row is a visualization of the frequencies that are kept after the low pass filter for the given dimension reduction ratio.</p>
+      <p>We can clearly see that the spectral pooling is much better at keeping the overall structure of the image intact through the extreme amounts of pooling.</p>
+      <p>We can see that in the most extreme case of dimension reduction (by a factor of 4096), the max pooling output has lost all resemblances to the original image but in the spectral pooling with just 8 frequencies , we can still see the silhouette of the man taking the photo.</p>
+      <h2 id="spectral-representation">Spectral Representation</h2>
+      <p>In traditional CNN all the learnable parameters (weights of the filter as well as the associated bias terms) are defined in the real (spatial) domain.</p>
+      <p>In this implementation however, the aim was to design a CNN with spectrally parameterized filters.</p>
+      <p>We did this by initializing our parameter weights as complex valued coefficients of the DFT of the filter weights rather than the filter weights themselves.</p>
+      <p>To do this we first created a custom <code>spectralConv2D</code> layer in Keras.</p>
+      <p>Within this layer we built two separate kernels for representing the real and imaginary parts of our complex-valued kernel.</p>
+      <p>This was done since Keras doesn’t provide support for learning complex parameters directly. Next, we combine these two kernels into a single complex filter using tf.complex.</p>
+      <p>We then take the inverse DFT of this filter so as to get its spatial representation which is ultimately used in the convolution operation with the input tensor (which was already in the spatial domain).</p>
+      <hr />
+      <h2 id="results">Results</h2>
+      <p>We built different CNN architectures and their spectral equivalent wherein the Convolutional Layers are replaced with spectral CNNs , max-pooling layers are replaced with spectral pooling and dropout layers with spectral dropout layers.</p>
+      <p>The trainings show that the spectral CNN Architectures were always faster in attaining the validation accuracy achieved by the standard CNN Architecture.</p>
+      <p>The Spectral CNN Architectures showed training speed-up by almost <code>2.1 to 5</code> times.</p>
+      <p>Furthermore the Spectral CNNs were able to achieve <code>higher validation accuracy</code> with respect to the standard CNN architecture.</p>
+    </article>
   </main>
 </body>
 </html>

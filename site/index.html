@@ -71,6 +71,7 @@
 
     <section class="research" id="post-training" aria-labelledby="post-training-heading">
       <h2 id="post-training-heading">Post-training for AI agents</h2>
+      <p class="research-intro">These write-ups cover the public portion of my broader post-training work at Scale AI.</p>
       <ol class="works" role="list">
         <li id="enterprise-agent-rl">
           <article class="work">
@@ -79,45 +80,7 @@
               <h3><a href="https://labs.scale.com/blog/scaling-enterprise-agent-performance-with-reinforcement-learning-via-verifiable-feedback-loops">Scaling Enterprise Agent Performance with Reinforcement Learning via Verifiable Feedback Loops</a></h3>
               <p class="authors">Jerry Chan, <strong>Vijay Kalmath</strong>, George Pu, Sam Denton</p>
               <p class="summary">We post-trained Qwen3 models with Group Relative Policy Optimization (GRPO) for two enterprise tasks. Text-to-SQL used rewards based on SQL execution results. Multi-turn legal reasoning used document retrieval tools and a model judge that checked answers against reference answers.</p>
-              <div class="benchmark-figures">
-                <figure class="benchmark">
-                  <figcaption>
-                    <strong>Text-to-SQL execution accuracy</strong>
-                    <span>Insurance benchmark · higher is better</span>
-                  </figcaption>
-                  <dl>
-                    <div class="benchmark-row highlight">
-                      <dt>Best RL-tuned model</dt>
-                      <dd><meter min="0" max="100" value="46.9" aria-hidden="true"></meter><span>46.9%</span></dd>
-                    </div>
-                    <div class="benchmark-row">
-                      <dt>Qwen3-Coder-480B-A35B baseline</dt>
-                      <dd><meter min="0" max="100" value="21.9" aria-hidden="true"></meter><span>21.9%</span></dd>
-                    </div>
-                  </dl>
-                </figure>
-                <figure class="benchmark">
-                  <figcaption>
-                    <strong>Hallucination rate</strong>
-                    <span>Unanswerable legal questions · lower is better</span>
-                  </figcaption>
-                  <dl>
-                    <div class="benchmark-row highlight">
-                      <dt>RL-tuned model</dt>
-                      <dd><meter min="0" max="100" value="21" aria-hidden="true"></meter><span>21%</span></dd>
-                    </div>
-                    <div class="benchmark-row">
-                      <dt>GPT-5 with full document context</dt>
-                      <dd><meter min="0" max="100" value="49" aria-hidden="true"></meter><span>49%</span></dd>
-                    </div>
-                    <div class="benchmark-row">
-                      <dt>Supervised fine-tuning baseline</dt>
-                      <dd><meter min="0" max="100" value="95" aria-hidden="true"></meter><span>95%</span></dd>
-                    </div>
-                  </dl>
-                </figure>
-              </div>
-              <p class="work-links">Source: <a href="https://labs.scale.com/blog/scaling-enterprise-agent-performance-with-reinforcement-learning-via-verifiable-feedback-loops">Scale Labs benchmark results</a>. See also the <a href="https://scale.com/blog/enterprise-rl-agents">companion Scale AI write-up</a>.</p>
+              <p class="work-links"><a href="https://scale.com/blog/enterprise-rl-agents">Companion Scale AI write-up</a></p>
             </div>
           </article>
         </li>
@@ -171,6 +134,7 @@
               <p class="authors">Varun Ursekar, Apaar Shanker, Yash Maurya, Shehab Yasser, <strong>Vijay S. Kalmath</strong>, Veronica Chatrath, Yuan Xue</p>
               <p class="summary">A benchmark for whether coding agents can improve another agent’s harness in a sandbox, under a fixed evaluation budget, and carry those gains to held-out test cases.</p>
               <p class="work-links"><a href="https://github.com/scaleapi/vero/tree/main" aria-label="Code for HarnessOpt-Bench">Code</a></p>
+              <p class="work-links">Related paper: <a href="https://arxiv.org/html/2602.22480v1">VeRO</a> (Varun Ursekar et al., ICML 2026). HarnessOpt-Bench builds on its evaluation infrastructure.</p>
             </div>
           </article>
         </li>

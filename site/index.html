@@ -3,27 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vijay S. Kalmath — Machine Learning Research Engineer</title>
-  <meta name="description" content="Vijay S. Kalmath is a machine learning research engineer at Scale AI working on language model agents, post-training, and evaluation.">
+  <title>Vijay S. Kalmath | AI Post-Training Research for Agents</title>
+  <meta name="description" content="Vijay S. Kalmath is a Machine Learning Research Engineer at Scale AI focused on AI post-training for LLM agents, including reinforcement learning, reward design, and agent evaluation.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Vijay S. Kalmath">
-  <meta property="og:description" content="Research on language model agents, post-training, and evaluation.">
+  <meta property="og:title" content="Vijay S. Kalmath | AI Post-Training Research for Agents">
+  <meta property="og:description" content="AI post-training for language model agents at Scale AI, from reinforcement learning and reward design to agent evaluation.">
   <meta property="og:url" content="https://vijaykalmath.github.io/">
   <link rel="canonical" href="https://vijaykalmath.github.io/">
   <link rel="stylesheet" href="assets/site.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "url": "https://vijaykalmath.github.io/",
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://vijaykalmath.github.io/#vijay",
+        "name": "Vijay S. Kalmath",
+        "alternateName": "Vijay Kalmath",
+        "url": "https://vijaykalmath.github.io/",
+        "image": "https://vijaykalmath.github.io/assets/img/vijay-profile.jpeg",
+        "jobTitle": "Machine Learning Research Engineer",
+        "description": "Machine learning researcher at Scale AI specializing in AI post-training for language model agents.",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Scale AI",
+          "url": "https://scale.com/"
+        },
+        "knowsAbout": [
+          "AI post-training",
+          "Language model agents",
+          "Reinforcement learning",
+          "Reinforcement learning from human feedback (RLHF)",
+          "Reinforcement learning with verifiable rewards (RLVR)",
+          "Reward design",
+          "Agent evaluation"
+        ],
+        "sameAs": [
+          "https://scale.com/blog/author/vijay-kalmath",
+          "https://scholar.google.com/citations?user=H6HIQPwAAAAJ",
+          "https://github.com/VijayKalmath",
+          "https://www.linkedin.com/in/vijay-kalmath/"
+        ]
+      }
+    }
+  </script>
 </head>
 <body>
   <main class="page" id="top">
     <header class="profile">
-      <div class="identity">
+      <div class="identity" id="vijay">
         <h1>Vijay S. Kalmath</h1>
         <p class="role">Machine Learning Research Engineer at <a href="https://scale.com/">Scale AI</a></p>
       </div>
       <img class="portrait" src="assets/img/vijay-profile.jpeg" alt="Vijay S. Kalmath" width="450" height="600">
       <div class="profile-body">
-        <p>I build and study language model agents. At Scale AI, my work spans post-training, agent infrastructure and sandboxes, and deep research systems. I’m interested in how to evaluate agents on realistic tasks, diagnose failures from their traces, and use those findings to improve the models and systems around them.</p>
+        <p>My research focuses on <strong>AI post-training for language model agents</strong>. At Scale AI, I use supervised fine-tuning (SFT) and reinforcement learning to improve how models reason and use tools. I work on reward design, sandboxed execution environments, and evaluations that reveal which behaviors improve. I also build deep research systems and study agent failures through execution traces.</p>
         <nav class="profile-links" aria-label="Profile and contact">
           <a href="https://scholar.google.com/citations?user=H6HIQPwAAAAJ&amp;hl=en">Google Scholar</a>
+          <a href="https://scale.com/blog/author/vijay-kalmath">Scale AI research</a>
           <a href="https://github.com/VijayKalmath">GitHub</a>
           <a href="https://www.linkedin.com/in/vijay-kalmath/">LinkedIn</a>
           <a href="mailto:vijay.kalmath@columbia.edu">Email</a>
@@ -31,8 +69,73 @@
       </div>
     </header>
 
+    <section class="research" id="post-training" aria-labelledby="post-training-heading">
+      <h2 id="post-training-heading">Post-training for AI agents</h2>
+      <ol class="works" role="list">
+        <li id="enterprise-agent-rl">
+          <article class="work">
+            <p class="work-meta"><time datetime="2025-11-17">2025</time><span>Scale Labs</span></p>
+            <div>
+              <h3><a href="https://labs.scale.com/blog/scaling-enterprise-agent-performance-with-reinforcement-learning-via-verifiable-feedback-loops">Scaling Enterprise Agent Performance with Reinforcement Learning via Verifiable Feedback Loops</a></h3>
+              <p class="authors">Jerry Chan, <strong>Vijay Kalmath</strong>, George Pu, Sam Denton</p>
+              <p class="summary">We post-trained Qwen3 models with Group Relative Policy Optimization (GRPO) for two enterprise tasks. Text-to-SQL used rewards based on SQL execution results. Multi-turn legal reasoning used document retrieval tools and a model judge that checked answers against reference answers.</p>
+              <div class="benchmark-figures">
+                <figure class="benchmark">
+                  <figcaption>
+                    <strong>Text-to-SQL execution accuracy</strong>
+                    <span>Insurance benchmark · higher is better</span>
+                  </figcaption>
+                  <dl>
+                    <div class="benchmark-row highlight">
+                      <dt>Best RL-tuned model</dt>
+                      <dd><meter min="0" max="100" value="46.9" aria-hidden="true"></meter><span>46.9%</span></dd>
+                    </div>
+                    <div class="benchmark-row">
+                      <dt>Qwen3-Coder-480B-A35B baseline</dt>
+                      <dd><meter min="0" max="100" value="21.9" aria-hidden="true"></meter><span>21.9%</span></dd>
+                    </div>
+                  </dl>
+                </figure>
+                <figure class="benchmark">
+                  <figcaption>
+                    <strong>Hallucination rate</strong>
+                    <span>Unanswerable legal questions · lower is better</span>
+                  </figcaption>
+                  <dl>
+                    <div class="benchmark-row highlight">
+                      <dt>RL-tuned model</dt>
+                      <dd><meter min="0" max="100" value="21" aria-hidden="true"></meter><span>21%</span></dd>
+                    </div>
+                    <div class="benchmark-row">
+                      <dt>GPT-5 with full document context</dt>
+                      <dd><meter min="0" max="100" value="49" aria-hidden="true"></meter><span>49%</span></dd>
+                    </div>
+                    <div class="benchmark-row">
+                      <dt>Supervised fine-tuning baseline</dt>
+                      <dd><meter min="0" max="100" value="95" aria-hidden="true"></meter><span>95%</span></dd>
+                    </div>
+                  </dl>
+                </figure>
+              </div>
+              <p class="work-links">Source: <a href="https://labs.scale.com/blog/scaling-enterprise-agent-performance-with-reinforcement-learning-via-verifiable-feedback-loops">Scale Labs benchmark results</a>. See also the <a href="https://scale.com/blog/enterprise-rl-agents">companion Scale AI write-up</a>.</p>
+            </div>
+          </article>
+        </li>
+        <li id="rlhf-text2sql">
+          <article class="work">
+            <p class="work-meta"><time datetime="2025-01-23">2025</time><span>Scale AI</span></p>
+            <div>
+              <h3><a href="https://scale.com/blog/rlhf-text2sql">When RLHF Meets Text2SQL</a></h3>
+              <p class="authors">Shubhashis Roy Dipta, <strong>Vijay Kalmath</strong>, Hans Husmann</p>
+              <p class="summary">We compared post-training methods for Mixtral on BIRD, including online KTO and DPO. Online KTO performed best among the reinforcement learning methods we tested, using a reward that combined SQL execution with model-based scoring.</p>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </section>
+
     <section class="research" id="research" aria-labelledby="research-heading">
-      <h2 id="research-heading">Selected research</h2>
+      <h2 id="research-heading">Agent systems and evaluation</h2>
       <ol class="works" role="list">
         <li id="insights-generator">
           <article class="work">
@@ -65,6 +168,16 @@
             </div>
           </article>
         </li>
+        <li id="coversynth">
+          <article class="work">
+            <p class="work-meta"><time datetime="2026-10-11">2026</time><span>arXiv preprint</span></p>
+            <div>
+              <h3><a href="https://arxiv.org/abs/2610.15409">CoverSynth: Coverage-Guided Generation of Retrieval Evaluation Sets</a></h3>
+              <p class="authors">Anahita Sharma, Apaar Shanker, Rishav Chakravarti, Sneha Srinivasan, <strong>Vijay Kalmath</strong>, Dylan Wilbur, Yuan Li, Sara Bolouki, Yuan Xue</p>
+              <p class="summary">Generates retrieval tests from unannotated documents to expose differences in how agents handle ambiguous requests and other retrieval challenges.</p>
+            </div>
+          </article>
+        </li>
         <li id="interact-med">
           <article class="work">
             <p class="work-meta"><time datetime="2026-11-30">2026</time><span>arXiv preprint</span></p>
@@ -82,16 +195,6 @@
               <h3><a href="https://arxiv.org/abs/2608.07796">CliniCARE-Bench: Clinical Calibrated Audit of Medical Reasoning in EHR</a></h3>
               <p class="authors">Veronica Chatrath, Bryan Zhu, George Pu, Jingxuan Fan, Apaar Shanker, Varun Ursekar, Anahita Sharma, Jason Qin, Keqi Han, Soham Dinesh Tiwari, Soham Dan, <strong>Vijay Kalmath</strong>, Yuan Li, Daniel Yue Zhang, Chenguang Wang, Zainab Doctor, Zhijun Yin, Nigam H. Shah, Yuan Xue</p>
               <p class="summary">A benchmark for evaluating whether agents can investigate longitudinal health records, ground decisions in evidence, and defer when the record is insufficient.</p>
-            </div>
-          </article>
-        </li>
-        <li id="enterprise-agent-rl">
-          <article class="work">
-            <p class="work-meta"><time datetime="2025-11-17">2025</time><span>Scale Labs</span></p>
-            <div>
-              <h3><a href="https://labs.scale.com/blog/scaling-enterprise-agent-performance-with-reinforcement-learning-via-verifiable-feedback-loops">Scaling Enterprise Agent Performance with Reinforcement Learning via Verifiable Feedback Loops</a></h3>
-              <p class="authors">Jerry Chan, <strong>Vijay Kalmath</strong>, George Pu, Sam Denton</p>
-              <p class="summary">A research write-up on using verifiable feedback to post-train models for enterprise tasks involving domain-specific tools and data.</p>
             </div>
           </article>
         </li>

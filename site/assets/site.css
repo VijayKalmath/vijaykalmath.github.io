@@ -165,6 +165,62 @@ h3 a:hover { text-decoration-color: var(--accent); }
 .summary { margin-top: .4rem; }
 .work-links { margin-top: .35rem; font-size: .875rem; }
 
+.benchmark-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-block: 1rem .8rem;
+}
+
+.benchmark {
+  min-width: 0;
+  margin: 0;
+  padding-top: .75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.benchmark figcaption {
+  display: grid;
+  line-height: 1.45;
+}
+
+.benchmark figcaption > span,
+.benchmark-row { color: var(--muted); font-size: .875rem; }
+
+.benchmark dl { margin: .65rem 0 0; }
+.benchmark-row + .benchmark-row { margin-top: .55rem; }
+
+.benchmark-row dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.4rem;
+  align-items: center;
+  gap: .55rem;
+  margin: 0;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.benchmark-row meter {
+  width: 100%;
+  height: .9rem;
+  color: var(--muted);
+}
+
+.benchmark-row meter::-webkit-meter-bar {
+  background: var(--rule);
+  border: 0;
+}
+
+.benchmark-row meter::-webkit-meter-optimum-value { background: currentColor; }
+.benchmark-row meter::-moz-meter-bar { background: currentColor; }
+.benchmark-row.highlight meter { color: var(--accent); }
+.benchmark-row.highlight dd { font-weight: 650; }
+
+@media (max-width: 45rem) {
+  .benchmark-figures { grid-template-columns: minmax(0, 1fr); }
+}
+
 .background {
   display: flex;
   flex-wrap: wrap;

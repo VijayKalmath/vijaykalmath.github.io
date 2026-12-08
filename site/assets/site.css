@@ -1,0 +1,212 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fcfbf7;
+  --ink: #202725;
+  --muted: #515d57;
+  --accent: #125c47;
+  --rule: #d4dad2;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #181e1a;
+    --ink: #f0f1e9;
+    --muted: #bcc6bd;
+    --accent: #9ed6b8;
+    --rule: #455148;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.65 var(--sans);
+}
+
+.page {
+  width: min(calc(100% - 3rem), 54rem);
+  margin-inline: auto;
+  padding-block: clamp(2.75rem, 8vw, 6rem) 3rem;
+}
+
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: normal;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: .18em;
+}
+
+a:hover { text-decoration-thickness: .13em; }
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(8.5rem, 19vw, 10.5rem);
+  column-gap: clamp(1.75rem, 5vw, 3.5rem);
+  align-items: start;
+}
+
+.identity { grid-column: 1; }
+
+h1 {
+  font-size: clamp(2.7rem, 7vw, 4.75rem);
+  letter-spacing: -.052em;
+  line-height: 1.04;
+}
+
+.role {
+  margin-top: .65rem;
+  color: var(--muted);
+  font-size: .98rem;
+  font-weight: 550;
+}
+
+.role a { color: inherit; }
+
+.portrait {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 36%;
+  border-radius: .25rem;
+  border: 1px solid var(--rule);
+}
+
+.profile-body {
+  grid-column: 1;
+  margin-top: 1.2rem;
+  font-size: 1.0625rem;
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.2rem;
+  margin-top: 1.15rem;
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.research { margin-top: clamp(2.75rem, 7vw, 4rem); }
+
+h2 {
+  padding-bottom: .6rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: clamp(1.85rem, 4vw, 2.25rem);
+  letter-spacing: -.025em;
+}
+
+.works {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.work-meta {
+  display: flex;
+  flex-direction: column;
+  color: var(--muted);
+  font-size: .8rem;
+  padding-top: .15rem;
+}
+
+.work-meta time {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+h3 {
+  font-size: clamp(1.2rem, 2.6vw, 1.45rem);
+  line-height: 1.28;
+  text-wrap: pretty;
+}
+
+h3 a {
+  color: var(--ink);
+  text-decoration-color: var(--muted);
+}
+
+h3 a:hover { text-decoration-color: var(--accent); }
+
+.authors {
+  margin-top: .35rem;
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.authors strong { color: var(--ink); }
+
+.summary { margin-top: .4rem; }
+.work-links { margin-top: .35rem; font-size: .875rem; }
+
+.background {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.4rem;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: .875rem;
+  margin-top: 1.5rem;
+}
+
+.simple-page h1 { font-size: clamp(2.3rem, 7vw, 3.25rem); }
+.simple-page p { margin-top: 1rem; }
+
+@media (max-width: 37rem) {
+  .page { width: min(calc(100% - 2rem), 54rem); }
+
+  .profile {
+    grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 17vw, 6rem);
+    gap: .95rem 1rem;
+    align-items: center;
+  }
+
+  h1 { font-size: clamp(2.05rem, 8vw, 3.2rem); }
+  .role { margin-top: .4rem; }
+  .portrait { grid-row: 1; }
+  .profile-body { grid-column: 1 / -1; margin-top: 0; }
+  .work { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .work-meta { flex-direction: row; gap: .65rem; padding-top: 0; }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --paper: white;
+    --ink: black;
+    --muted: #333;
+    --accent: #333;
+  }
+
+  .page { width: 100%; padding: 0; }
+  .portrait, .background > a { display: none; }
+  .profile { display: block; }
+  h1 { font-size: 2.6rem; }
+  .work { break-inside: avoid; }
+}

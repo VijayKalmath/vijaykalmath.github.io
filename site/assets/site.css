@@ -162,6 +162,8 @@ h3 a:hover { text-decoration-color: var(--accent); }
 
 .authors strong { color: var(--ink); }
 
+.work-venue { margin-top: .35rem; font-size: .875rem; }
+
 .summary { margin-top: .4rem; }
 .work-links { margin-top: .35rem; font-size: .875rem; }
 

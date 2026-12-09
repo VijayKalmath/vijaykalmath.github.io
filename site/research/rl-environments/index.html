@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RL Environments for Enterprise Agents | Vijay S. Kalmath</title>
+  <meta name="description" content="Vijay S. Kalmath on reinforcement learning environments for LLM post-training, with examples from text-to-SQL and multi-turn legal reasoning at Scale AI.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Vijay S. Kalmath">
+  <meta property="og:title" content="RL Environments for Enterprise Agents">
+  <meta property="og:description" content="How Scale AI used feedback from SQL execution and lawyer-verified answers to post-train enterprise agents.">
+  <meta property="og:url" content="https://vijaykalmath.github.io/research/rl-environments/">
+  <link rel="canonical" href="https://vijaykalmath.github.io/research/rl-environments/">
+  <link rel="icon" type="image/png" sizes="96x96" href="../../assets/img/favicon.png">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "RL Environments for Enterprise Agents",
+      "mainEntityOfPage": "https://vijaykalmath.github.io/research/rl-environments/",
+      "author": {
+        "@type": "Person",
+        "@id": "https://vijaykalmath.github.io/#vijay",
+        "name": "Vijay S. Kalmath",
+        "url": "https://vijaykalmath.github.io/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="page simple-page project-page">
+    <nav class="project-nav" aria-label="Site navigation">
+      <a href="../../">Home</a>
+      <a href="../../#post-training">Post-training</a>
+    </nav>
+    <article>
+      <header>
+        <h1>RL Environments for Enterprise Agents</h1>
+        <p class="role"><a href="../../#vijay">Vijay S. Kalmath</a></p>
+      </header>
+      <div class="project-body">
+        <p>At Scale AI, I built reinforcement learning environments and improved the post-training stack we used to train language models for enterprise tasks. Two public examples from our team show how the task determines the tools an agent needs and the feedback it can learn from.</p>
+
+        <h2>Text-to-SQL</h2>
+        <p>Different SQL queries can return the same correct result, so matching the reference query word for word is a poor test of correctness. We ran generated queries against the database and compared the returned data. Our earlier study on BIRD found that combining execution results with feedback from a model judge gave a stronger reward signal than either source alone. <a href="https://scale.com/blog/rlhf-text2sql">When RLHF Meets Text2SQL</a></p>
+
+        <h2>Multi-turn legal reasoning</h2>
+        <p>For questions over long contracts, the agent could look up pages, search for exact terms, or run a semantic search before answering. A model judge checked answers against lawyer-verified references. On questions the contract could not answer, our RL-tuned model hallucinated 21% of the time, compared with 49% for GPT-5 given the full document. <a href="https://labs.scale.com/blog/scaling-enterprise-agent-performance-with-reinforcement-learning-via-verifiable-feedback-loops">Scale Labs study</a></p>
+
+        <p>These tasks call for different checks. In SQL, execution can verify the result directly. In legal reasoning, the evaluation needs to cover retrieval, the final answer, and whether the agent recognizes that the evidence is insufficient.</p>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

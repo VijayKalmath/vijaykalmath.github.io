@@ -9,6 +9,10 @@
   <meta property="og:title" content="Vijay S. Kalmath | AI Post-Training Research for Agents">
   <meta property="og:description" content="Senior Machine Learning Research Engineer at Scale AI focused on AI post-training for language model agents.">
   <meta property="og:url" content="https://vijaykalmath.github.io/">
+  <meta property="og:image" content="https://vijaykalmath.github.io/assets/img/vijay-profile.jpeg">
+  <meta property="og:image:alt" content="Portrait of Vijay S. Kalmath">
+  <meta property="og:image:width" content="450">
+  <meta property="og:image:height" content="600">
   <link rel="canonical" href="https://vijaykalmath.github.io/">
   <link rel="stylesheet" href="assets/site.css">
   <script type="application/ld+json">
@@ -62,13 +66,16 @@
     <header class="profile">
       <div class="identity" id="vijay">
         <h1>Vijay S. Kalmath</h1>
-        <p class="role">Senior Machine Learning Research Engineer at <a href="https://scale.com/">Scale AI</a></p>
+        <p class="role">Senior Machine Learning Research Engineer at <a href="https://scale.com/">Scale AI</a> · 2024–present</p>
       </div>
       <img class="portrait" src="assets/img/vijay-profile.jpeg" alt="Vijay S. Kalmath" width="450" height="600">
       <div class="profile-body">
         <p>At Scale AI, I was part of the first ML team within the Enterprise organization, where we built applications powered by LLMs and agents. I focused on post-training models for enterprise tasks such as text-to-SQL, file search, and deep research using reinforcement learning (RL), supervised fine-tuning (SFT), and distillation techniques. I also built RL environments and improved our post-training stack to enable more efficient model training.</p>
         <p>My work also involved designing benchmarks for LLMs in enterprise settings and researching meta-agents, with a particular focus on leveraging execution traces to diagnose agent failures, guide iterative improvements, and evaluate agents’ capacity for recursive self-improvement (RSI). I also helped build infrastructure for enterprise agent deployments, including sandboxes and deep research systems.</p>
-        <nav class="profile-links" aria-label="Profile and contact">
+        <nav class="profile-links" aria-label="Research and profile">
+          <a href="#post-training">Post-training</a>
+          <a href="#evaluation">Evaluation</a>
+          <a href="cv/index.html">CV</a>
           <a href="https://scholar.google.com/citations?user=H6HIQPwAAAAJ&amp;hl=en">Google Scholar</a>
           <a href="https://scale.com/blog/author/vijay-kalmath">Scale AI research</a>
           <a href="https://github.com/VijayKalmath">GitHub</a>
@@ -80,26 +87,27 @@
 
     <section class="research" id="post-training" aria-labelledby="post-training-heading">
       <h2 id="post-training-heading">Post-training for AI agents</h2>
-      <p class="research-intro">These write-ups cover the public portion of my broader post-training work at Scale AI.</p>
+      <p class="research-intro">At Scale AI, I built RL environments and improved the stack we used to train models. These write-ups cover the public portion of that work.</p>
       <ol class="works" role="list">
         <li id="enterprise-agent-rl">
-          <article class="work">
+          <article class="work" itemscope itemtype="https://schema.org/Article" itemid="https://labs.scale.com/blog/scaling-enterprise-agent-performance-with-reinforcement-learning-via-verifiable-feedback-loops">
             <p class="work-meta"><time datetime="2025-11-17">2025</time><span>Scale Labs</span></p>
             <div>
-              <h3><a href="https://labs.scale.com/blog/scaling-enterprise-agent-performance-with-reinforcement-learning-via-verifiable-feedback-loops">Scaling Enterprise Agent Performance with Reinforcement Learning via Verifiable Feedback Loops</a></h3>
-              <p class="authors">Jerry Chan, <strong>Vijay Kalmath</strong>, George Pu, Sam Denton</p>
-              <p class="summary">We post-trained Qwen3 models with Group Relative Policy Optimization (GRPO) for two enterprise tasks. Text-to-SQL used rewards based on SQL execution results. Multi-turn legal reasoning used document retrieval tools and a model judge that checked answers against reference answers.</p>
+              <h3 itemprop="headline"><a itemprop="url" href="https://labs.scale.com/blog/scaling-enterprise-agent-performance-with-reinforcement-learning-via-verifiable-feedback-loops">Scaling Enterprise Agent Performance with Reinforcement Learning via Verifiable Feedback Loops</a></h3>
+              <p class="authors"><span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Jerry Chan</span></span>, <strong itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://vijaykalmath.github.io/#vijay"><meta itemprop="name" content="Vijay S. Kalmath"><span itemprop="alternateName">Vijay Kalmath</span></strong>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">George Pu</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Sam Denton</span></span></p>
+              <p class="summary" itemprop="description">We post-trained Qwen3 models with Group Relative Policy Optimization (GRPO) for two enterprise tasks. Text-to-SQL used rewards based on SQL execution results. Multi-turn legal reasoning used document retrieval tools and a model judge that checked answers against reference answers.</p>
+              <p class="summary">On unanswerable questions in the legal benchmark, our RL-tuned model produced hallucinated answers 21% of the time, compared with 49% for GPT-5 given the full document.</p>
               <p class="work-links"><a href="https://scale.com/blog/enterprise-rl-agents">Companion Scale AI write-up</a></p>
             </div>
           </article>
         </li>
         <li id="rlhf-text2sql">
-          <article class="work">
+          <article class="work" itemscope itemtype="https://schema.org/Article" itemid="https://scale.com/blog/rlhf-text2sql">
             <p class="work-meta"><time datetime="2025-01-23">2025</time><span>Scale AI</span></p>
             <div>
-              <h3><a href="https://scale.com/blog/rlhf-text2sql">When RLHF Meets Text2SQL</a></h3>
-              <p class="authors">Shubhashis Roy Dipta, <strong>Vijay Kalmath</strong>, Hans Husmann</p>
-              <p class="summary">We compared post-training methods for Mixtral on BIRD, including online KTO and DPO. Online KTO performed best among the reinforcement learning methods we tested, using a reward that combined SQL execution with model-based scoring.</p>
+              <h3 itemprop="headline"><a itemprop="url" href="https://scale.com/blog/rlhf-text2sql">When RLHF Meets Text2SQL</a></h3>
+              <p class="authors"><span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Shubhashis Roy Dipta</span></span>, <strong itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://vijaykalmath.github.io/#vijay"><meta itemprop="name" content="Vijay S. Kalmath"><span itemprop="alternateName">Vijay Kalmath</span></strong>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Hans Husmann</span></span></p>
+              <p class="summary" itemprop="description">We compared post-training methods for Mixtral on BIRD, including online KTO and DPO. Online KTO performed best among the reinforcement learning methods we tested, using a reward that combined SQL execution with model-based scoring.</p>
             </div>
           </article>
         </li>
@@ -110,84 +118,84 @@
       <h2 id="meta-agent-research">Meta-Agent Research</h2>
       <ol class="works" role="list">
         <li id="insights-generator">
-          <article class="work">
+          <article class="work" itemscope itemtype="https://schema.org/ScholarlyArticle" itemid="https://arxiv.org/abs/2605.21347">
             <p class="work-meta"><time datetime="2026">2026</time></p>
             <div>
-              <h3><a href="https://arxiv.org/abs/2605.21347">Insights Generator: Systematic Corpus-Level Trace Diagnostics for LLM Agents</a></h3>
-              <p class="authors">Akshay Manglik, <strong>Vijay S. Kalmath</strong> (corresponding author), Jason Qin, Apaar Shanker, Kaustubh Deshpande, Yash Maurya, Veronica Chatrath, Levi Lentz, Yuan Xue</p>
+              <h3 itemprop="headline"><a itemprop="url" href="https://arxiv.org/abs/2605.21347">Insights Generator: Systematic Corpus-Level Trace Diagnostics for LLM Agents</a></h3>
+              <p class="authors"><span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Akshay Manglik</span></span>, <strong itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://vijaykalmath.github.io/#vijay"><span itemprop="name">Vijay S. Kalmath</span></strong> (corresponding author), <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Jason Qin</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Apaar Shanker</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Kaustubh Deshpande</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Yash Maurya</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Veronica Chatrath</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Levi Lentz</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Yuan Xue</span></span></p>
               <p class="work-venue">Accepted to the <a href="https://iab-agents.github.io/accepted-papers/">1st Workshop on Interpreting Agent Behavior (IAB)</a> at NeurIPS 2026.</p>
-              <p class="summary">A multi-agent system that tests hypotheses across execution traces and links each finding to evidence, helping developers diagnose failures that recur across runs.</p>
+              <p class="summary" itemprop="description">A multi-agent system that tests hypotheses across execution traces and links each finding to evidence, helping developers diagnose failures that recur across runs.</p>
             </div>
           </article>
         </li>
         <li id="studying-without-a-syllabus">
-          <article class="work">
+          <article class="work" itemscope itemtype="https://schema.org/ScholarlyArticle" itemid="https://arxiv.org/abs/2609.10824">
             <p class="work-meta"><time datetime="2026">2026</time></p>
             <div>
-              <h3><a href="https://arxiv.org/abs/2609.10824">Studying Without a Syllabus: Task-Agnostic Environment Preprocessing</a></h3>
-              <p class="authors">Vinay Samuel, Varun Ursekar, <strong>Vijay S. Kalmath</strong>, Apaar Shanker, Veronica Chatrath, Yuan Xue</p>
+              <h3 itemprop="headline"><a itemprop="url" href="https://arxiv.org/abs/2609.10824">Studying Without a Syllabus: Task-Agnostic Environment Preprocessing</a></h3>
+              <p class="authors"><span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Vinay Samuel</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Varun Ursekar</span></span>, <strong itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://vijaykalmath.github.io/#vijay"><span itemprop="name">Vijay S. Kalmath</span></strong>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Apaar Shanker</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Veronica Chatrath</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Yuan Xue</span></span></p>
               <p class="work-venue"><strong>Oral presentation</strong> at the <a href="https://meta-agents-workshop.github.io/#schedule">First Workshop on Meta Agents: Managing Agents that Manage Agents</a>, NeurIPS 2026.</p>
-              <p class="summary">Studies whether an agent can explore an unfamiliar environment and prepare reusable resources for a solver before seeing the tasks it will face.</p>
-            </div>
-          </article>
-        </li>
-        <li id="vero">
-          <article class="work">
-            <p class="work-meta"><time datetime="2026">2026</time><span>Related work</span></p>
-            <div>
-              <h3><a href="https://proceedings.mlr.press/v306/ursekar26a.html">VeRO: A Harness for Agents to Optimize Agents</a></h3>
-              <p class="authors">Varun Ursekar, Apaar Shanker, Veronica Chatrath, Yuan Xue, Samuel Marc Denton</p>
-              <p class="work-venue">ICML 2026</p>
-              <p class="summary">A harness and benchmark suite for testing whether coding agents can improve other agents under a fixed evaluation budget.</p>
+              <p class="summary" itemprop="description">Studies whether an agent can explore an unfamiliar environment and prepare reusable resources for a solver before seeing the tasks it will face.</p>
             </div>
           </article>
         </li>
       </ol>
+      <aside id="vero" aria-label="Related work">
+        <article class="work" aria-labelledby="vero-title">
+          <p class="work-meta"><time datetime="2026">2026</time><span>Related work</span></p>
+          <div>
+            <h3 id="vero-title"><a href="https://proceedings.mlr.press/v306/ursekar26a.html">VeRO: A Harness for Agents to Optimize Agents</a></h3>
+            <p class="authors">Varun Ursekar, Apaar Shanker, Veronica Chatrath, Yuan Xue, Samuel Marc Denton</p>
+            <p class="work-venue">ICML 2026</p>
+            <p class="summary">A harness and benchmark suite for testing whether coding agents can improve other agents under a fixed evaluation budget.</p>
+          </div>
+        </article>
+      </aside>
     </section>
 
     <section class="research" id="evaluation" aria-labelledby="evaluation-heading">
       <h2 id="evaluation-heading">Evaluation</h2>
       <ol class="works" role="list">
         <li id="harnessopt-bench">
-          <article class="work">
+          <article class="work" itemscope itemtype="https://schema.org/ScholarlyArticle" itemid="https://arxiv.org/abs/2608.06301">
             <p class="work-meta"><time datetime="2027">2027</time></p>
             <div>
-              <h3><a href="https://arxiv.org/abs/2608.06301">HarnessOpt-Bench: Evaluating LLMs at Harness Optimization</a></h3>
-              <p class="authors">Varun Ursekar, Apaar Shanker, Yash Maurya, Shehab Yasser, <strong>Vijay S. Kalmath</strong>, Veronica Chatrath, Yuan Xue</p>
+              <h3 itemprop="headline"><a itemprop="url" href="https://arxiv.org/abs/2608.06301">HarnessOpt-Bench: Evaluating LLMs at Harness Optimization</a></h3>
+              <p class="authors"><span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Varun Ursekar</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Apaar Shanker</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Yash Maurya</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Shehab Yasser</span></span>, <strong itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://vijaykalmath.github.io/#vijay"><span itemprop="name">Vijay S. Kalmath</span></strong>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Veronica Chatrath</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Yuan Xue</span></span></p>
               <p class="work-venue">Accepted to <a href="https://2027.eacl.org/">Findings of EACL 2027</a>.</p>
-              <p class="summary">A benchmark for whether coding agents can improve another agent’s harness in a sandbox, under a fixed evaluation budget, and carry those gains to held-out test cases.</p>
+              <p class="summary" itemprop="description">A benchmark for whether coding agents can improve another agent’s harness in a sandbox, under a fixed evaluation budget, and carry those gains to held-out test cases.</p>
               <p class="work-links"><a href="https://github.com/scaleapi/vero/tree/main" aria-label="Code for HarnessOpt-Bench">Code</a></p>
               <p class="work-links">Related paper: <a href="https://arxiv.org/html/2602.22480v1">VeRO</a> (Varun Ursekar et al., ICML 2026). HarnessOpt-Bench builds on its evaluation infrastructure.</p>
             </div>
           </article>
         </li>
         <li id="coversynth">
-          <article class="work">
+          <article class="work" itemscope itemtype="https://schema.org/ScholarlyArticle" itemid="https://arxiv.org/abs/2610.15409">
             <p class="work-meta"><time datetime="2026-10-11">2026</time><span>arXiv preprint</span></p>
             <div>
-              <h3><a href="https://arxiv.org/abs/2610.15409">CoverSynth: Coverage-Guided Generation of Retrieval Evaluation Sets</a></h3>
-              <p class="authors">Anahita Sharma, Apaar Shanker, Rishav Chakravarti, Sneha Srinivasan, <strong>Vijay Kalmath</strong>, Dylan Wilbur, Yuan Li, Sara Bolouki, Yuan Xue</p>
-              <p class="summary">Generates retrieval tests from unannotated documents to expose differences in how agents handle ambiguous requests and other retrieval challenges.</p>
+              <h3 itemprop="headline"><a itemprop="url" href="https://arxiv.org/abs/2610.15409">CoverSynth: Coverage-Guided Generation of Retrieval Evaluation Sets</a></h3>
+              <p class="authors"><span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Anahita Sharma</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Apaar Shanker</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Rishav Chakravarti</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Sneha Srinivasan</span></span>, <strong itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://vijaykalmath.github.io/#vijay"><meta itemprop="name" content="Vijay S. Kalmath"><span itemprop="alternateName">Vijay Kalmath</span></strong>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Dylan Wilbur</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Yuan Li</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Sara Bolouki</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Yuan Xue</span></span></p>
+              <p class="summary" itemprop="description">Generates retrieval tests from unannotated documents to expose differences in how agents handle ambiguous requests and other retrieval challenges.</p>
             </div>
           </article>
         </li>
         <li id="interact-med">
-          <article class="work">
+          <article class="work" itemscope itemtype="https://schema.org/ScholarlyArticle" itemid="https://arxiv.org/abs/2612.00262">
             <p class="work-meta"><time datetime="2026-11-30">2026</time><span>arXiv preprint</span></p>
             <div>
-              <h3><a href="https://arxiv.org/abs/2612.00262">INTERACT-Med: Clinically Grounded and Controllable Patient Simulation for Medical Agent Evaluation</a></h3>
-              <p class="authors">Tianran Hu, Ben Nguyen, Jimmy Feng, Daniel Yue Zhang, Yuan (Christy) Li, Mohamed Elfeki, Guangze Luo, Kelvin Luu, <strong>Vijay Kalmath</strong>, Veronica Chatrath, Minglai Yang, Chen Yang, Pinyu Huang, Yuan (Emily) Xue</p>
-              <p class="summary">A patient simulation framework for testing how medical agents gather and verify information under different conversational conditions.</p>
+              <h3 itemprop="headline"><a itemprop="url" href="https://arxiv.org/abs/2612.00262">INTERACT-Med: Clinically Grounded and Controllable Patient Simulation for Medical Agent Evaluation</a></h3>
+              <p class="authors"><span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Tianran Hu</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Ben Nguyen</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Jimmy Feng</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Daniel Yue Zhang</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Yuan (Christy) Li</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Mohamed Elfeki</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Guangze Luo</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Kelvin Luu</span></span>, <strong itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://vijaykalmath.github.io/#vijay"><meta itemprop="name" content="Vijay S. Kalmath"><span itemprop="alternateName">Vijay Kalmath</span></strong>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Veronica Chatrath</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Minglai Yang</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Chen Yang</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Pinyu Huang</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Yuan (Emily) Xue</span></span></p>
+              <p class="summary" itemprop="description">A patient simulation framework for testing how medical agents gather and verify information under different conversational conditions.</p>
             </div>
           </article>
         </li>
         <li id="clinicare-bench">
-          <article class="work">
+          <article class="work" itemscope itemtype="https://schema.org/ScholarlyArticle" itemid="https://arxiv.org/abs/2608.07796">
             <p class="work-meta"><time datetime="2026-08-07">2026</time><span>arXiv preprint</span></p>
             <div>
-              <h3><a href="https://arxiv.org/abs/2608.07796">CliniCARE-Bench: Clinical Calibrated Audit of Medical Reasoning in EHR</a></h3>
-              <p class="authors">Veronica Chatrath, Bryan Zhu, George Pu, Jingxuan Fan, Apaar Shanker, Varun Ursekar, Anahita Sharma, Jason Qin, Keqi Han, Soham Dinesh Tiwari, Soham Dan, <strong>Vijay Kalmath</strong>, Yuan Li, Daniel Yue Zhang, Chenguang Wang, Zainab Doctor, Zhijun Yin, Nigam H. Shah, Yuan Xue</p>
-              <p class="summary">A benchmark for evaluating whether agents can investigate longitudinal health records, ground decisions in evidence, and defer when the record is insufficient.</p>
+              <h3 itemprop="headline"><a itemprop="url" href="https://arxiv.org/abs/2608.07796">CliniCARE-Bench: Clinical Calibrated Audit of Medical Reasoning in EHR</a></h3>
+              <p class="authors"><span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Veronica Chatrath</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Bryan Zhu</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">George Pu</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Jingxuan Fan</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Apaar Shanker</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Varun Ursekar</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Anahita Sharma</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Jason Qin</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Keqi Han</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Soham Dinesh Tiwari</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Soham Dan</span></span>, <strong itemprop="author" itemscope itemtype="https://schema.org/Person" itemid="https://vijaykalmath.github.io/#vijay"><meta itemprop="name" content="Vijay S. Kalmath"><span itemprop="alternateName">Vijay Kalmath</span></strong>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Yuan Li</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Daniel Yue Zhang</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Chenguang Wang</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Zainab Doctor</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Zhijun Yin</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Nigam H. Shah</span></span>, <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Yuan Xue</span></span></p>
+              <p class="summary" itemprop="description">A benchmark for evaluating whether agents can investigate longitudinal health records, ground decisions in evidence, and defer when the record is insufficient.</p>
             </div>
           </article>
         </li>
@@ -200,7 +208,7 @@
         <li>AI Software Engineer, Lexalytics (2023–2024)</li>
         <li>Graduate Research Assistant, Columbia University (2022)</li>
         <li>Network Engineer, Cisco (2018–2021)</li>
-        <li>M.S. in Data Science, Columbia University (2021–2022) · <a id="columbia-projects" href="columbia-projects/index.html">Projects</a></li>
+        <li>M.S. in Data Science, Columbia University (2021–2022) · <a id="columbia-projects" href="columbia-projects/index.html" aria-label="Projects from Columbia University">Projects</a></li>
         <li>B.E. in Electronics and Communication Engineering, B.M.S. College of Engineering (2014–2018)</li>
       </ul>
     </section>
